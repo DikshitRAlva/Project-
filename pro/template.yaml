@@ -1,0 +1,28 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Phone verification API deployed to AWS Lambda + API Gateway
+Resources:
+  PhoneVerificationApi:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: phone-verification-api
+      Handler: src/lambda.handler
+      Runtime: nodejs20.x
+      CodeUri: .
+      MemorySize: 512
+      Timeout: 30
+      Policies:
+        - AWSLambdaBasicExecutionRole
+      Environment:
+        Variables:
+          MONGO_URI: "YOUR_MONGO_URI"
+          JWT_SECRET: "YOUR_JWT_SECRET"
+          TWILIO_ACCOUNT_SID: "YOUR_TWILIO_ACCOUNT_SID"
+          TWILIO_AUTH_TOKEN: "YOUR_TWILIO_AUTH_TOKEN"
+          TWILIO_FROM: "YOUR_TWILIO_PHONE_NUMBER"
+      Events:
+        ApiGateway:
+          Type: Api
+          Properties:
+            Path: /{proxy+}
+            Method: ANY
